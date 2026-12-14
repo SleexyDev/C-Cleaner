@@ -1,0 +1,166 @@
+{
+  "protected_paths": [
+    "C:\\Windows\\System32",
+    "C:\\Windows\\SysWOW64",
+    "C:\\Windows\\WinSxS",
+    "C:\\Windows\\Installer",
+    "C:\\ProgramData\\Package Cache",
+    "%USERPROFILE%\\Desktop",
+    "%USERPROFILE%\\Documents",
+    "%USERPROFILE%\\Pictures",
+    "%USERPROFILE%\\Videos",
+    "%USERPROFILE%\\Music",
+    "%APPDATA%\\Tencent\\xwechat",
+    "%APPDATA%\\Code\\User"
+  ],
+  "rules": [
+    {
+      "id": "lenovo-driver-installers",
+      "name": "联想驱动安装包缓存",
+      "category": "safe",
+      "paths": [
+        "C:\\ProgramData\\Lenovo\\devicecenter\\DriIns",
+        "C:\\ProgramData\\Lenovo\\devicecenter\\LenovoDrivers"
+      ],
+      "clean_mode": "remove_dir",
+      "default_checked": true,
+      "description": "联想驱动中心遗留安装包",
+      "impact": "不影响已安装驱动"
+    },
+    {
+      "id": "local-app-updaters",
+      "name": "软件更新器残留安装包",
+      "category": "safe",
+      "paths": [
+        "%LOCALAPPDATA%\\*-updater"
+      ],
+      "clean_mode": "remove_dir",
+      "default_checked": true,
+      "description": "桌面应用升级残留安装包",
+      "impact": "安全可删"
+    },
+    {
+      "id": "user-temp",
+      "name": "用户临时文件",
+      "category": "safe",
+      "paths": [
+        "%LOCALAPPDATA%\\Temp"
+      ],
+      "clean_mode": "empty_contents",
+      "default_checked": true,
+      "description": "用户运行临时文件",
+      "impact": "占用中的自动跳过"
+    },
+    {
+      "id": "windows-temp",
+      "name": "系统临时文件",
+      "category": "safe",
+      "paths": [
+        "C:\\Windows\\Temp"
+      ],
+      "clean_mode": "empty_contents",
+      "default_checked": true,
+      "description": "系统服务临时文件",
+      "impact": "占用中的自动跳过"
+    },
+    {
+      "id": "windows-update-download",
+      "name": "Windows 更新缓存",
+      "category": "safe",
+      "paths": [
+        "C:\\Windows\\SoftwareDistribution\\Download"
+      ],
+      "clean_mode": "empty_contents",
+      "default_checked": false,
+      "description": "系统更新补丁下载缓存",
+      "impact": "部分需管理员权限"
+    },
+    {
+      "id": "electron-cache",
+      "name": "Electron 预构建缓存",
+      "category": "safe",
+      "paths": [
+        "%LOCALAPPDATA%\\electron"
+      ],
+      "clean_mode": "remove_dir",
+      "default_checked": true,
+      "description": "Electron 二进制缓存",
+      "impact": "安全可删"
+    },
+    {
+      "id": "google-updater",
+      "name": "Google 更新器缓存",
+      "category": "safe",
+      "paths": [
+        "%LOCALAPPDATA%\\Google\\GoogleUpdater"
+      ],
+      "clean_mode": "remove_dir",
+      "default_checked": true,
+      "description": "Chrome 更新遗留缓存",
+      "impact": "安全可删"
+    },
+    {
+      "id": "nvidia-shader-cache",
+      "name": "NVIDIA 着色器缓存",
+      "category": "safe",
+      "paths": [
+        "%LOCALAPPDATA%\\NVIDIA\\DXCache",
+        "%LOCALAPPDATA%\\NVIDIA\\GLCache",
+        "%LOCALAPPDATA%\\D3DSCache"
+      ],
+      "clean_mode": "empty_contents",
+      "default_checked": true,
+      "description": "显卡着色器编译缓存",
+      "impact": "下次进游戏自动重建"
+    },
+    {
+      "id": "crash-dumps",
+      "name": "程序崩溃转储日志",
+      "category": "safe",
+      "paths": [
+        "%LOCALAPPDATA%\\CrashDumps"
+      ],
+      "clean_mode": "empty_contents",
+      "default_checked": true,
+      "description": "崩溃 .dmp 文件",
+      "impact": "安全可删"
+    },
+    {
+      "id": "maven-cache",
+      "name": "Maven 本地仓库（可能含私有包）",
+      "category": "review",
+      "paths": [
+        "%USERPROFILE%\\.m2\\repository"
+      ],
+      "clean_mode": "empty_contents",
+      "default_checked": false,
+      "description": "Maven jar 包缓存",
+      "impact": "本地发布的构件未必可重新下载，请逐项核对"
+    },
+    {
+      "id": "playwright-browsers",
+      "name": "Playwright 浏览器内核",
+      "category": "dev_cache",
+      "paths": [
+        "%LOCALAPPDATA%\\ms-playwright"
+      ],
+      "clean_mode": "remove_dir",
+      "default_checked": false,
+      "description": "测试浏览器内核",
+      "impact": "需要时重新安装"
+    },
+    {
+      "id": "ni-installer-cache",
+      "name": "NI 安装包缓存",
+      "category": "review",
+      "paths": [
+        "C:\\ProgramData\\National Instruments\\MDF",
+        "C:\\ProgramData\\National Instruments\\NI Package Manager"
+      ],
+      "clean_mode": "remove_dir",
+      "default_checked": false,
+      "description": "NI 本地安装介质缓存",
+      "impact": "部分需管理员权限"
+    }
+  ]
+}
